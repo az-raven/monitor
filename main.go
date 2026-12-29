@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -41,6 +42,28 @@ func main() {
 			"message":     message,
 			"hostname":    hostname,
 		})
+	})
+
+	started := time.Now()
+
+	router.GET("/healthz", func(c *gin.Context) {
+		duration := time.Since(started)
+		if duration.Seconds() > 10 {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"Success": false,
+				"Error": gin.H{
+					"Code":    "internal_server_error",
+					"Message": "haha jonathan i am failing a health check",
+				},
+			})
+		} else {
+			c.JSON(http.StatusOK, gin.H{
+				"Success": true,
+				"Data": gin.H{
+					"Uptime": duration.Seconds(),
+				},
+			})
+		}
 	})
 
 	go Monitor(&status, &message)
