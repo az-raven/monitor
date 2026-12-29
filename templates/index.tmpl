@@ -13,6 +13,9 @@
 		<br />
 		{{ .message }}
 	</p>
+	<p>
+		Running with hostname '{{ .hostname }}.'
+	</p>
 
 	{{ if .soundActive }}
 		<audio src="/static/down.wav" autoplay loop></audio>

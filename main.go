@@ -1,8 +1,10 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/gin-gonic/gin"
 )
@@ -15,6 +17,12 @@ func main() {
 	useSound := GetEnvOrDefault("MONITOR_USE_SOUND", "0")
 	browserRefreshInterval := GetEnvOrDefault("MONITOR_BROWSER_REFRESH_INTERVAL", "5")
 	listenAddress := GetEnvOrDefault("MONITOR_LISTEN_ADDRESS", ":8080")
+
+	hostname, err := os.Hostname()
+	if err != nil {
+		_ = fmt.Errorf("Failed to get hostname, using `unknown`. Error: %s", err.Error())
+		hostname = "unknown"
+	}
 
 	status := true
 	message := ""
@@ -31,6 +39,7 @@ func main() {
 			"title":       title,
 			"soundActive": useSound == "1" && !status,
 			"message":     message,
+			"hostname":    hostname,
 		})
 	})
 
