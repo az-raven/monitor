@@ -1,4 +1,4 @@
-module github.com/SubsurfaceStudios/monitor
+module github.com/az-raven/monitor
 
 go 1.27.5
 
