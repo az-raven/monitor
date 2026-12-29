@@ -1,0 +1,32 @@
+* {
+	box-sizing: border-box;
+	font-family: sans-serif;
+	text-align: center;
+}
+
+html {
+	margin: 0;
+	padding: 0;
+	background-color: black;
+	color: white;
+}
+
+p {
+	padding: 30px;
+}
+
+.status {
+	text-align: center;
+	font-weight: bolder;
+	font-size: 5em;
+}
+
+.UP {
+	background-color: #0F0;
+	color: black;
+}
+
+.DOWN {
+	background-color: #F00;
+	color: black;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="/static/style.css">
+	<title>{{ .title }} | Monitor</title>
+</head>
+<body>
+	<h1>{{ .title }}</h1>
+	<p class="{{ .status }}">
+		<span class="status">Status: {{ .status }}</span>
+		<br />
+		{{ .message }}
+	</p>
+
+	{{ if .soundActive }}
+		<audio src="/static/down.wav" autoplay loop></audio>
+	{{ end }}
+</body>
+</html>
