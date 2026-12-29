@@ -21,19 +21,16 @@ FROM gcr.io/distroless/base-debian12 AS image
 
 WORKDIR /monitor
 
-RUN addgroup -S monitor \
- && adduser -S -G monitor -H -s /sbin/nologin monitor
-
 # copy static stuff over
-COPY --chown=monitor:monitor static/ /monitor/static/
-COPY --chown=monitor:monitor templates/ /monitor/templates/
+COPY --chown=nonroot:nonroot static/ /monitor/static/
+COPY --chown=nonroot:nonroot templates/ /monitor/templates/
 
 # copy built binary
-COPY --from=build --chown=monitor:monitor /monitor/monitor /monitor/monitor
+COPY --from=build --chown=nonroot:nonroot /monitor/monitor /monitor/monitor
 
 ENV GIN_MODE=release
 
-USER monitor
+USER nonroot
 
 WORKDIR /monitor/
 
