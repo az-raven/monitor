@@ -25,7 +25,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64,linux/arm,windows/amd64,windows/arm64
+          platforms: linux/amd64,linux/arm64,linux/arm
           push: true
           tags: |
             ghcr.io/az-raven/monitor:latest
