@@ -36,4 +36,4 @@ WORKDIR /monitor/
 
 ENTRYPOINT [ "/monitor/monitor" ]
 
-LABEL org.opencontainers.image.source https://github.com/az-raven/monitor
+LABEL "org.opencontainers.image.source"="https://github.com/az-raven/monitor"
