@@ -1,0 +1,13 @@
+services:
+  monitor:
+    container_name: monitor
+    image: ghcr.io/az-raven/monitor:latest
+    environment:
+      MONITOR_URL: "https://example.com"
+      MONITOR_LISTEN_ADDRESS: ":8080"
+      MONITOR_TITLE: "example.com"
+      MONITOR_CHECK_INTERVAL: "10"
+      MONITOR_BROWSER_REFRESH_INTERVAL: "5"
+      MONITOR_USE_SOUND: "0"
+    ports:
+      - 8080:8080
