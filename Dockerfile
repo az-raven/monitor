@@ -1,5 +1,8 @@
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.25 AS build
 
+LABEL "org.opencontainers.image.source"="https://github.com/az-raven/monitor"
+LABEL "org.opencontainers.image.description"="stupid-simple single-URL status monitoring system"
+
 WORKDIR /monitor
 
 ARG TARGETOS
@@ -35,5 +38,3 @@ USER nonroot
 WORKDIR /monitor/
 
 ENTRYPOINT [ "/monitor/monitor" ]
-
-LABEL "org.opencontainers.image.source"="https://github.com/az-raven/monitor"
