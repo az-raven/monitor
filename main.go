@@ -14,6 +14,7 @@ func main() {
 	title := GetEnvOrDefault("MONITOR_TITLE", "Service")
 	useSound := GetEnvOrDefault("MONITOR_USE_SOUND", "0")
 	browserRefreshInterval := GetEnvOrDefault("MONITOR_BROWSER_REFRESH_INTERVAL", "5")
+	listenAddress := GetEnvOrDefault("MONITOR_LISTEN_ADDRESS", ":8080")
 
 	status := true
 	message := ""
@@ -37,7 +38,7 @@ func main() {
 
 	router.Static("/static/", "static/")
 
-	if err := router.Run(":8080"); err != nil {
+	if err := router.Run(listenAddress); err != nil {
 		log.Fatalf("Failed to run server: %v", err)
 	}
 }

@@ -15,6 +15,7 @@ to set up. Don't blame me if it blows up in your face somehow.
 
 Three config variables:
 - `MONITOR_URL`: The full (i.e including protocol and route) URL to monitor. **Required**, no default specified.
+- `MONITOR_LISTEN_ADDRESS`: The address to listen at. Defaults to `:8080`.
 - `MONITOR_TITLE`: The name of whatever you're monitoring, e.g "My API." Defaults to `Service`.
 - `MONITOR_CHECK_INTERVAL`: The (whole) number of seconds between each time the service is polled *by the server*. Defaults to `5` seconds.
 - `MONITOR_BROWSER_REFRESH_INTERVAL`: The (whole) number of seconds given to the browser in the
