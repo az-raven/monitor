@@ -1,9 +1,12 @@
-FROM golang:1.27.5-alpine3.25 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.25 AS build
 
 WORKDIR /monitor
 
+ARG TARGETOS
+ARG TARGETARCH
+
 # set up env
-ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64
+ENV CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH}
 
 # install deps
 COPY go.mod go.sum ./
