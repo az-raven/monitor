@@ -17,7 +17,7 @@ COPY *.go /monitor/
 
 RUN go build -o monitor .
 
-FROM alpine:latest AS image
+FROM gcr.io/distroless/base-debian12 AS image
 
 WORKDIR /monitor
 
