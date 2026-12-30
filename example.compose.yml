@@ -8,6 +8,6 @@ services:
       MONITOR_TITLE: "example.com"
       MONITOR_CHECK_INTERVAL: "10"
       MONITOR_BROWSER_REFRESH_INTERVAL: "5"
-      MONITOR_USE_SOUND: "0"
+      MONITOR_USE_SOUND: "1"
     ports:
       - 8080:8080
